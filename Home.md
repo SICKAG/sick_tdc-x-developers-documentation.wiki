@@ -15,5 +15,5 @@ The _Getting Started_ section serves as an introduction to the TDC-X application
 The _Code Samples_ section provides code snippets for working with the TDC-X interfaces. Interfaces have multiple examples and are written in the Go, Node-RED and Lua programming languages for example application usage.
 
 ---
-![TDC-X](https://github.com/user-attachments/assets/ac131a42-c013-40d2-bca5-d2bec9693bd5)
+![TDC-X](https://github.com/user-attachments/assets/ab7d96da-1067-4025-b45c-52df20b45304)
 *Image shows TDC-X device*
