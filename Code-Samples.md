@@ -322,7 +322,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-dio.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/grpc-dio.json" download>Download Example Code</a>
 
 ## 3. Lua Example
 
