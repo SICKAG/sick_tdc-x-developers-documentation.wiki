@@ -32,7 +32,7 @@ The **Applications** page lists services that can be installed to the TDC-X devi
 
 _**NOTE:** To install the listed applications, make sure the TDC-X device is connected to a network._
 
-![Installing Applications](https://github.com/user-attachments/assets/73e3759b-c9df-48e7-8118-bc587f437814)
+![Installing Applications](https://github.com/user-attachments/assets/766a17f3-6b5d-4e2d-b156-f786013d1dbc)
 
 
 The chosen service will be installed shortly. Once the download and installation is complete, the service will automatically be running. 
@@ -41,7 +41,7 @@ The chosen service will be installed shortly. Once the download and installation
 
 To access the newly installed service, select the `Open` button. This will take you to the home page of the installed service. For example, [Portainer](https://192.168.0.100:9443/) is located on `https://192.168.0.100:9443/`.
 
-![Portainer](https://github.com/user-attachments/assets/f8fd9fdb-69f3-4b21-b24f-a8f14902b4c2)
+![Portainer](https://github.com/user-attachments/assets/14b76b5b-f664-40f1-a5ac-067fcd3955d2)
 
 
 _**NOTE**: Some services, like Portainer, require setting up a username and password before proceeding to the application itself._
@@ -77,12 +77,12 @@ After building the image, go to the [Portainer Dashboard](https://192.168.0.100:
 
 The `.tar` file can be uploaded by selecting the **Import** option.
 
-![Importing an Image](https://github.com/user-attachments/assets/c94baced-b4e7-453c-b26a-aeee68b66c05)
+![Importing an Image](https://github.com/user-attachments/assets/b250e3bc-8404-4303-8815-f218cfd225a6)
 
 
 Select a valid `.tar` file and give the image a fitting name. In this example, a `dio-grpc-app.tar` file was selected, and the image was named `dio-grpc`.
 
-![Uploading an Image](https://github.com/user-attachments/assets/6ce38d1c-5089-4501-8e02-0872ad2e2ac4)
+![Uploading an Image](https://github.com/user-attachments/assets/5d108700-c354-4872-a8b6-f20b06c88f9e)
 
 Select **Upload** and wait for the image to be uploaded to your device. Once it is on the device, Portainer will show the image and Dockerfile details which specify the ID, size, creation date, build, environment, command and layers of the image. 
 
@@ -90,11 +90,11 @@ Select **Upload** and wait for the image to be uploaded to your device. Once it 
 
 A container is needed for an image to run in. To provide a container to an imported image, go to the [Containers](https://192.168.0.100:9443/#!/2/docker/containers) tab on Portainer, where all current containers are listed.
 
-![Containers](https://github.com/user-attachments/assets/4b42a925-7875-484c-9e98-381a1372ebe7)
+![Containers](https://github.com/user-attachments/assets/0071528f-c777-43b3-a324-895a9d1a1365)
 
 To add a container, select the option **Add container**. Provide a name for you container, and the image uploaded to Portainer in the last step.
 
-![Setting Up a Container](https://github.com/user-attachments/assets/fcb0244c-4b32-4521-b1c4-8b73bbdb6bda)
+![Setting Up a Container](https://github.com/user-attachments/assets/60e0e5a8-eada-4c07-8da1-5cc6ec7f8207)
 
 One can also set the following parameters:
 
