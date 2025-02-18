@@ -1,8 +1,8 @@
 # Welcome!
 Explore the TDC-X device in detail by reviewing its structure, contents, and capabilities. This documentation aims to provide a clear and comprehensive understanding of powerful TDC-X device, offering straightforward examples and explanations for developing applications. Additionally, it covers the interface structure and configuration related to the TDC-X, ensuring transparency and ease of use.
 
-- [Getting Started](https://github.com/zagormiSICKAG/tdc-x-devs-docu-test/wiki/Getting-Started)
-- [Code Samples](https://github.com/zagormiSICKAG/tdc-x-devs-docu-test/wiki/Code-Samples)
+- [Getting Started](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Getting-Started)
+- [Code Samples](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Code-Samples)
 
 ## About Sections
 
