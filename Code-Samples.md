@@ -294,7 +294,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-dio.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-dio.zip" download>Download Example Code</a>
 
 ## 2. Node-RED gRPC Example
 
@@ -306,7 +306,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -322,7 +322,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/grpc-dio.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/grpc-dio.json" download>Download Example Code</a>
 
 ## 3. Lua Example
 
@@ -376,7 +376,7 @@ DIO_DI state: false
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/dio.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/dio.lua" download>Download Example Code</a>
 
 # Analog Input Examples
 
@@ -646,7 +646,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-ain.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-ain.zip" download>Download Example Code</a>
 
 ## 2. Node-RED gRPC Example
 
@@ -658,7 +658,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -674,7 +674,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-ain.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-ain.json" download>Download Example Code</a>
 
 ## 3. Lua Example
 
@@ -728,7 +728,7 @@ Engine version: 0.8.3
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/ain.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/ain.lua" download>Download Example Code</a>
 
 # Serial Examples
 
@@ -953,7 +953,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/modbus-serial-sensor.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/modbus-serial-sensor.zip" download>Download Example Code</a>
 
 
 ### 1.3. RS422 Example
@@ -1107,7 +1107,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/dir-serial.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/dir-serial.zip" download>Download Example Code</a>
 
 ## 2. Lua Example
 
@@ -1152,7 +1152,7 @@ Transmitted 13 bytes.
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/serial-write.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/serial-write.lua" download>Download Example Code</a>
 
 ### 2.2. Reading from the RS485 / RS422 device
 
@@ -1180,7 +1180,7 @@ Received data: Welcome to TDC-X!
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/serial-read.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/serial-read.lua" download>Download Example Code</a>
 
 # IMU Examples
 
@@ -1597,7 +1597,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-imu.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-imu.zip" download>Download Example Code</a>
 
 ## 2. Node-RED gRPC Example
 
@@ -1610,7 +1610,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -1626,7 +1626,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-imu.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-imu.json" download>Download Example Code</a>
 
 # Temperature Sensor Examples
 
@@ -1846,7 +1846,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-temperature.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-temperature.zip" download>Download Example Code</a>
 
 
 ## 2. Node-RED gRPC Example
@@ -1859,7 +1859,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -1875,7 +1875,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-temp.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-temp.json" download>Download Example Code</a>
 
 ## 3. Lua Example
 
@@ -1909,7 +1909,7 @@ SOC_ANAMIX_TEMP: 61.00°C
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/dio.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/dio.lua" download>Download Example Code</a>
 
 # Controller Area Network Examples
 
@@ -2205,7 +2205,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/can.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/can.zip" download>Download Example Code</a>
 
 ## 3. Lua Example
 
@@ -2268,7 +2268,7 @@ Received data.
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/can.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/can.lua" download>Download Example Code</a>
 
 # GNSS Examples
 
@@ -2587,7 +2587,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-gnss.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-gnss.zip" download>Download Example Code</a>
 
 
 ## 2. Node-RED gRPC Example
@@ -2600,7 +2600,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -2616,7 +2616,7 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-gnss.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-gnss.json" download>Download Example Code</a>
 
 ## 3. Lua Example
 
@@ -2701,7 +2701,7 @@ HDOP: 0.9
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/gnss.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/gnss.lua" download>Download Example Code</a>
 
 # Networking Examples
 
@@ -2743,9 +2743,9 @@ A JWT token is returned that needs to be included in every API request.
 eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJhZGRyIjoiMTcyLjE4LjAuMiIsImVtYWlsIjoiYWRtaW5Ac2ljay5jb20iLCJleHAiOjE3MzY3NzQ5OTQsImlhdCI6MTczNjc3MTM5NCwiaXNzIjoiaHR0cDovLzE5Mi4xNjguMC4xMDAvYXV0aC9sb2dpbiIsImp0aSI6IjFab0dsR0xTOFJvQ3kwVEJkUHhhNFZ5V1RkeTlIWVpUQUJ3dnBEazciLCJuYmYiOjE3MzY3NzXjnxjdnsajkfbajiI6ImFkbWluIiwicmVhbG0iOiJhZG1pbiIsInJvbGVzIjpbImF1dGhwL3VzZXIiLCJjY2F1dGgvYWRtaW4iXSwic3ViIjoiYWRtaW4ifQ.pNikIbs9JRzkaRI3gU9GXqyXYn2Z-de9Na22bi8NJe7sGo-pzUTV61RipNWEnYOxn66x-snzie_Wy_17fdxOtg
  ```
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_cc_token.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_cc_token.lua" download>Download Example Code</a>
 
-<b>Note: </b>Please download required helper script: <a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_util.lua" download>Util</a> script.
+<b>Note: </b>Please download required helper script: <a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_util.lua" download>Util</a> script.
 
 ### 1.2. Interface List
 
@@ -2800,7 +2800,7 @@ local response_body = response:getContent()
 ]
 ```
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_interface_list.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_interface_list.lua" download>Download Example Code</a>
 
 ### 1.3. Interface Settings
 
@@ -2847,7 +2847,7 @@ local response_body = response:getContent()
 }
 ```
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_interface_settings.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_interface_settings.lua" download>Download Example Code</a>
 
 ### 1.4. Set Network Interface Mode
 
@@ -2944,7 +2944,7 @@ local response_code = response:getStatusCode()
 local response_body = response:getContent()
 ```
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_interface_mode.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_interface_mode.lua" download>Download Example Code</a>
 
 #### 1.4.3. Set an Fallback IP Address
 
@@ -2958,7 +2958,7 @@ Fallback address can be set using the same code snippet as for setting dhcp or s
 
 Check sections below for further WLAN setup details.
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_wlan_interface.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_wlan_interface.lua" download>Download Example Code</a>
 
 #### 1.5.1. Get WLAN Interface Name
 
@@ -3186,7 +3186,7 @@ local response_body = response:getContent()
 
 Get or set gateway priority list.
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_gateway.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_gateway.lua" download>Download Example Code</a>
 
 #### 1.6.1. Get Gateway Priority List
 
@@ -3276,7 +3276,7 @@ local response_body = response:getContent()
 
 Modem status and setup examples.
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/lua/networking_modem.lua" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/networking_modem.lua" download>Download Example Code</a>
 
 #### 1.7.1. Get Modem Interface
 
@@ -3961,7 +3961,7 @@ To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpc-wpan.zip" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-wpan.zip" download>Download Example Code</a>
 
 
 ## 2. Node-RED gRPC Example
@@ -3981,7 +3981,7 @@ For implementation, the following nodes are used:
 - `debug` node.
 
 The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
@@ -3997,4 +3997,4 @@ See a screenshot of the application below:
 
 Download the example code from the link below: 
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/grpc-wpan.json" download>Download Example Code</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-wpan.json" download>Download Example Code</a>
