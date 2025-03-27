@@ -175,7 +175,7 @@ _**NOTE**: The token is reset after its expiration time is out, and after each r
 
 Below you can find a Node-RED application that fetches the authentication token from your TDC-X. Replace the `inject` values with your own username and password, and change the `send-request` URL server if necessary.
 
-[Download Example Code](https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/examples/node-red/fetch-auth-token.json)
+[Download Example Code](https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/fetch-auth-token.json)
 ## 3. Working with `grpcurl`
 
 To send gRPC requests to the TDC-X device, an authentication token is needed which is added to the gRPC curl. In other words, each call to the server needs to be authenticated. This is done by adding a header to the `grpcurl` command.
@@ -481,7 +481,7 @@ This will enable the container to access the HAL socket on the TDC-X device.
 
 Download the example code from the link below: 
 
-[Download Example Code](https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/examples/go/grpcurl-hal-sock.zip)
+[Download Example Code](https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpcurl-hal-sock.zip)
 
 # Networking
 ## 1. How to Setup DHCP or Static IP
