@@ -644,25 +644,34 @@ Public interfaces can be accessed from the Internet.
 
 # FAQ
 
-<html>
-<body>
-<!--StartFragment--><!-- x-tinymce/html --><p><br></p>
+
 Q | In some cases my docker container does not start. Looking at logs following error messages can be seen: Failed to allocate and map portaddress already in useError starting userland proxy
--- | --
+
 A | Ensure that no other Docker containers are using the same port.If no conflicts are found, the issue may be related to a known Docker Engine issue .Restarting the device should resolve the problem and allow the container to start normally
-  |  
+
+***
+
 Q | I've made changes to TDC-X SSH work environment and now I have troubles working with it.
+
 A | To reset SSH workspace issue an operation 'container-reset-userworkspace' via REST API /api/v1/system/administration/operationMake sure to confirm the operation with  /api/v1/system/administration/operation/confirm.Access the Control Center API UI via page Resources → Documentation → Control Center
-  |  
+
+***
+
 Q | I've made changes to AppEngine either by deploying apps or manipulating its variables and now I have troubles working with it.
+
 A | To reset AppEngine issue an operation 'container-reset-appengine' via REST API /api/v1/system/administration/operationMake sure to confirm the operation with  /api/v1/system/administration/operation/confirm.Access the Control Center API UI via page Resources → Documentation → Control Center
-  |  
+
+***
+
 Q | After updating to TDC-X FW 1.4.0 its no longer possible to reach IO-Link REST API on host port 9000 from inside of container
+
 A | From version 1.4.0 IO-Link API is available on localhost endpoint 127.0.0.1:19005. If your container is using network=host then this API is reachable via 127.0.0.1:19005. If your container is using a bridge network, then add a parameter --add-host ("extra_host" in docker compose) "host.docker.internal:host-gateway". This way, IO-Link API will be reachable on endpoint host.docker.internal:19005
-  |  
+
+***
+
 Q | After updating to TDC-X FW 1.4.0 I cannot deploy my docker applications anymore. Error mentions "authorization denied by plugin"
+
 A | From version 1.4.0 Docker API authorization is activated which enforces a policy for every docker API operation. For more info about that policy see this.
 
-<!--EndFragment-->
-</body>
-</html>Q
+***
+
