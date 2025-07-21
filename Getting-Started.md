@@ -5,6 +5,8 @@ Structure for getting started:
 * [Working With Portainer](#working-with-portainer)
 * [gRPC Usage](#grpc-usage)
 * [Networking](#networking)
+* [Docker Authorization Limitations](#Docker Authorization Limitations)
+* [FAQ](#FAQ)
 
 # Installing, Accessing and Removing Applications
 This section discusses the setup of applications on the TDC-X device. The TDC-X device has some predefined applications that can be downloaded and used in simple steps. Those applications include:
@@ -639,22 +641,28 @@ Public interfaces can be accessed from the Internet.
     "DeviceRequests": [{ ... }]                                      // Denied
 }
 </code></pre><hr><h3>9. Copying Content Into Containers</h3><p><strong>Description:</strong><br>Copying content from the host into containers using the archive API is denied.</p><p><strong>Denied:</strong></p><ul><li>PUT requests to <code>/containers/{id}/archive</code></li></ul><hr><h3>10. Volume Creation</h3><p><strong>Description:</strong><br>Volume creation is subject to the same bind mount restrictions as containers.</p><p><strong>Denied:</strong></p><ul><li>Bind mounts into non-whitelisted or non-read-only sensitive paths.</li></ul><hr><h2>Decision Logic</h2><ul><li>If any deny rule matches, the request is denied and a reason is logged.</li><li>If no deny rules match, the request is allowed.</li></ul><hr><h2>Summary Table</h2>
-Feature/Action | Allowed? | Notes/Examples
--- | -- | --
-Privileged container | ❌ | "Privileged": true denied
-Dangerous capabilities | ❌ | "CapAdd": ["SYS_ADMIN"] denied
-Host namespaces | ❌ | "UsernsMode": "host" denied
-Publish all ports | ❌ | "PublishAllPorts": true denied
-Unconfined seccomp/AppArmor | ❌ | "seccomp=unconfined" denied
-Sensitive sysctls | ❌ | "kernel.core_pattern", "net.*" denied
-Non-whitelisted bind mounts | ❌ | /root, /etc/shadow, etc. denied
-Writable sensitive bind mounts | ❌ | /etc/tdcx as writable denied
-Non-whitelisted device access | ❌ | /dev/sda denied
-Device cgroup rules/requests | ❌ | Any use denied
-Copying into containers | ❌ | /containers/{id}/archive denied
-Allowed bind mounts | ✅ | See list above
-Allowed devices | ✅ | /dev/serial/by-id/tdcx-serial, /dev/mmcblk1*
 
-<p><br></p><p><br></p><!--EndFragment-->
+# FAQ
+
+<html>
+<body>
+<!--StartFragment--><!-- x-tinymce/html --><p><br></p>
+Q | In some cases my docker container does not start. Looking at logs following error messages can be seen: Failed to allocate and map portaddress already in useError starting userland proxy
+-- | --
+A | Ensure that no other Docker containers are using the same port.If no conflicts are found, the issue may be related to a known Docker Engine issue .Restarting the device should resolve the problem and allow the container to start normally
+  |  
+Q | I've made changes to TDC-X SSH work environment and now I have troubles working with it.
+A | To reset SSH workspace issue an operation 'container-reset-userworkspace' via REST API /api/v1/system/administration/operationMake sure to confirm the operation with  /api/v1/system/administration/operation/confirm.Access the Control Center API UI via page Resources → Documentation → Control Center
+  |  
+Q | I've made changes to AppEngine either by deploying apps or manipulating its variables and now I have troubles working with it.
+A | To reset AppEngine issue an operation 'container-reset-appengine' via REST API /api/v1/system/administration/operationMake sure to confirm the operation with  /api/v1/system/administration/operation/confirm.Access the Control Center API UI via page Resources → Documentation → Control Center
+  |  
+Q | After updating to TDC-X FW 1.4.0 its no longer possible to reach IO-Link REST API on host port 9000 from inside of container
+A | From version 1.4.0 IO-Link API is available on localhost endpoint 127.0.0.1:19005. If your container is using network=host then this API is reachable via 127.0.0.1:19005. If your container is using a bridge network, then add a parameter --add-host ("extra_host" in docker compose) "host.docker.internal:host-gateway". This way, IO-Link API will be reachable on endpoint host.docker.internal:19005
+  |  
+Q | After updating to TDC-X FW 1.4.0 I cannot deploy my docker applications anymore. Error mentions "authorization denied by plugin"
+A | From version 1.4.0 Docker API authorization is activated which enforces a policy for every docker API operation. For more info about that policy see this.
+
+<!--EndFragment-->
 </body>
-</html>
+</html>Q
