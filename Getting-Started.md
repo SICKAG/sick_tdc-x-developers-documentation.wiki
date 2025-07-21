@@ -5,7 +5,7 @@ Structure for getting started:
 * [Working With Portainer](#working-with-portainer)
 * [gRPC Usage](#grpc-usage)
 * [Networking](#networking)
-* [Docker Authorization Limitations](#Docker Authorization Limitations)
+* [Docker Authorization Limitations](#Docker-Authorization-Limitations)
 * [FAQ](#FAQ)
 
 # Installing, Accessing and Removing Applications
