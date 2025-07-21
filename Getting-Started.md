@@ -612,3 +612,49 @@ Firewall section enables you to set all interfaces as private or public.
 Public interfaces can be accessed from the Internet.
 
 ![Firewall](https://github.com/user-attachments/assets/c0b0f23f-708b-4407-82d3-6bb541651416)
+
+# Docker Authorization Limitations
+
+<html>
+<body>
+<!--StartFragment--><!-- x-tinymce/html --><h2>Overview</h2><p>This policy enforces security and compliance for Docker containers by restricting privileged operations, sensitive mounts, device access, and other risky configurations. It is implemented as an OPA (Open Policy Agent) policy for Docker authorization.</p><hr><h2>Policy Segments</h2><h3>1. Privileged Containers</h3><p><strong>Description:</strong><br>Running containers in privileged mode is denied.</p><p><strong>Allowed:</strong></p><ul><li><code>HostConfig.Privileged: false</code> (or omitted)</li></ul><p><strong>Denied:</strong></p><ul><li><code>HostConfig.Privileged: true</code></li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "Privileged": false }   // Allowed
+"HostConfig": { "Privileged": true }    // Denied
+</code></pre><hr><h3>2. Dangerous Capabilities</h3><p><strong>Description:</strong><br>Adding dangerous Linux capabilities is denied.</p><p><strong>Denied Capabilities:</strong></p><ul><li><code>all</code>, <code>audit_control</code>, <code>sys_admin</code>, <code>sys_module</code>, <code>sys_ptrace</code>, <code>syslog</code>, <code>dac_read_search</code>, <code>dac_override</code></li></ul><p><strong>Allowed:</strong></p><ul><li>Only non-dangerous capabilities.</li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "CapAdd": ["NET_ADMIN"] }      // Allowed
+"HostConfig": { "CapAdd": ["SYS_ADMIN"] }      // Denied
+</code></pre><hr><h3>3. Host Namespaces</h3><p><strong>Description:</strong><br>Using host namespaces is denied.</p><p><strong>Denied:</strong></p><ul><li><code>UsernsMode: "host"</code></li><li><code>PidMode: "host"</code></li><li><code>UTSMode: "host"</code></li><li><code>CgroupnsMode: "host"</code></li><li><code>IPCMode: "host"</code></li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "UsernsMode": "host" }   // Denied
+"HostConfig": { "PidMode": "host" }      // Denied
+</code></pre><hr><h3>4. Publishing All Ports</h3><p><strong>Description:</strong><br>Publishing all ports is denied.</p><p><strong>Denied:</strong></p><ul><li><code>PublishAllPorts: true</code></li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "PublishAllPorts": true }   // Denied
+</code></pre><hr><h3>5. Security Options</h3><p><strong>Description:</strong><br>Unconfined seccomp, AppArmor, or disabled SELinux labeling is denied.</p><p><strong>Denied:</strong></p><ul><li><code>seccomp=unconfined</code></li><li><code>apparmor=unconfined</code></li><li><code>label:disable</code></li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "SecurityOpt": ["seccomp=unconfined"] }   // Denied
+</code></pre><hr><h3>6. Sensitive Sysctls</h3><p><strong>Description:</strong><br>Setting sensitive sysctls is denied.</p><p><strong>Denied:</strong></p><ul><li><code>kernel.core_pattern</code></li><li>Any sysctl starting with <code>net.</code></li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": { "Sysctls": { "kernel.core_pattern": "..." } }   // Denied
+"HostConfig": { "Sysctls": { "net.ipv4.ip_forward": "1" } }     // Denied
+</code></pre><hr><h3>7. Bind Mounts</h3><p><strong>Description:</strong><br>Mounting sensitive host paths is restricted. Only specific paths are allowed, and some only as read-only.</p><p><strong>Allowed Bind Paths:</strong></p><ul><li><code>/datafs/operator</code></li><li><code>/var/run/cc</code>, <code>/run/cc</code></li><li><code>/var/run/hal</code>, <code>/run/hal</code></li><li><code>/var/run/docker.sock</code></li><li><code>/var/volatile/tdcx</code></li><li><code>/etc/tdcx</code></li><li><code>/etc/os-release</code></li><li><code>/media</code></li><li><code>/datafs/tdc-engine</code></li><li><code>/etc/machine-id</code></li><li><code>/run/log/journal</code></li><li><code>/usr/lib/os-release</code></li><li><code>/dev/mmcblk1</code>, <code>/dev/mmcblk1p*</code></li></ul><p><strong>Allowed Read-Only Bind Paths:</strong></p><ul><li><code>/etc/tdcx</code></li><li><code>/etc/os-release</code></li><li><code>/etc/machine-id</code></li><li><code>/run/log/journal</code></li><li><code>/usr/lib/os-release</code></li></ul><p><strong>Denied:</strong></p><ul><li>Bind mounts outside the above paths.</li><li>Bind mounts to allowed read-only paths as writable.</li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"BindMounts": [
+    { "Source": "/etc/tdcx", "ReadOnly": true }    // Allowed
+    { "Source": "/etc/tdcx", "ReadOnly": false }   // Denied
+    { "Source": "/root", "ReadOnly": true }        // Denied
+]
+</code></pre><hr><h3>8. Device Access</h3><p><strong>Description:</strong><br>Access to host devices is restricted.</p><p><strong>Allowed Devices:</strong></p><ul><li><code>/dev/serial/by-id/tdcx-serial</code></li><li><code>/dev/mmcblk1</code>, <code>/dev/mmcblk1p*</code></li></ul><p><strong>Denied:</strong></p><ul><li>Any device not matching the above.</li><li>Any use of <code>DeviceCgroupRules</code> or <code>DeviceRequests</code>.</li></ul><p><strong>Example:</strong></p><pre><code class="language-json">"HostConfig": {
+    "Devices": [{ "PathOnHost": "/dev/serial/by-id/tdcx-serial" }]   // Allowed
+    "Devices": [{ "PathOnHost": "/dev/sda" }]                        // Denied
+    "DeviceCgroupRules": ["<span style="color: #2d9568;">c 42:* rmw"</span>]                              // Denied
+    "DeviceRequests": [{ ... }]                                      // Denied
+}
+</code></pre><hr><h3>9. Copying Content Into Containers</h3><p><strong>Description:</strong><br>Copying content from the host into containers using the archive API is denied.</p><p><strong>Denied:</strong></p><ul><li>PUT requests to <code>/containers/{id}/archive</code></li></ul><hr><h3>10. Volume Creation</h3><p><strong>Description:</strong><br>Volume creation is subject to the same bind mount restrictions as containers.</p><p><strong>Denied:</strong></p><ul><li>Bind mounts into non-whitelisted or non-read-only sensitive paths.</li></ul><hr><h2>Decision Logic</h2><ul><li>If any deny rule matches, the request is denied and a reason is logged.</li><li>If no deny rules match, the request is allowed.</li></ul><hr><h2>Summary Table</h2>
+Feature/Action | Allowed? | Notes/Examples
+-- | -- | --
+Privileged container | ❌ | "Privileged": true denied
+Dangerous capabilities | ❌ | "CapAdd": ["SYS_ADMIN"] denied
+Host namespaces | ❌ | "UsernsMode": "host" denied
+Publish all ports | ❌ | "PublishAllPorts": true denied
+Unconfined seccomp/AppArmor | ❌ | "seccomp=unconfined" denied
+Sensitive sysctls | ❌ | "kernel.core_pattern", "net.*" denied
+Non-whitelisted bind mounts | ❌ | /root, /etc/shadow, etc. denied
+Writable sensitive bind mounts | ❌ | /etc/tdcx as writable denied
+Non-whitelisted device access | ❌ | /dev/sda denied
+Device cgroup rules/requests | ❌ | Any use denied
+Copying into containers | ❌ | /containers/{id}/archive denied
+Allowed bind mounts | ✅ | See list above
+Allowed devices | ✅ | /dev/serial/by-id/tdcx-serial, /dev/mmcblk1*
+
+<p><br></p><p><br></p><!--EndFragment-->
+</body>
+</html>
