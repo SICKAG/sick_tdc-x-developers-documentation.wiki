@@ -292,11 +292,12 @@ CMD ["./dio-grpc"]
 
 To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100:9443/) can be used. To see instructions on the process, refer to [Working with Portainer](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Getting-Started#working-with-portainer). As soon as the image and container are set up, the application starts running.
 
-Download the example code from the link below: 
-
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-dio.zip" download>Download Example Code</a>
-
 ## 2. Node-RED gRPC Example
+
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-dio.json" download>Download Example Code</a>
+
+The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 This section describes the creation and usage of a Node-RED gRPC example using digital input / output devices. The application makes listing all DIO devices, reading DIO states, writing the DIO state and streaming changes in the DIO devices possible. 
 
@@ -305,26 +306,20 @@ For implementation, the following nodes are used:
 - `gRPC call` node
 - `debug` node.
 
-The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
-
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
-- `Server`:`192.168.0.100`
-- `Port`:`8081`
+- `Server`:`unix:///var/run/hal/hal.sock`
 - a `Proto File` is provided 
 
 To test out any of the listed functionalities, use the `inject` node. The result should appear in the `debug` node. 
 
 See a screenshot of the application below:
 
-![DIO Node-RED Example](https://github.com/user-attachments/assets/79d54c5f-20fc-4c27-9c7a-2abecbf04be2)
-
-Download the example code from the link below: 
-
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/grpc-dio.json" download>Download Example Code</a>
+![DIO Node-RED Example](https://github.com/user-attachments/assets/7fc3744a-48d2-45cf-be8a-e9292895ed53)
 
 ## 3. Lua Example
+
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/dio.lua" download>Download Example Code</a>
 
 A Lua application is provided as a DIO usage example. The example demonstrates setting a DIO device as output or input, setting an output state and reading DI states.
 
@@ -373,11 +368,6 @@ DIO BI state: false
 DIO CI state: false
 DIO_DI state: false
 ```
-
-Download the example code from the link below: 
-
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/dio.lua" download>Download Example Code</a>
-
 # Analog Input Examples
 
 In this section, the Analog Inputs of the TDC-X device are discussed. Programming examples are given and thoroughly explained.
