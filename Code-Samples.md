@@ -374,6 +374,8 @@ In this section, the Analog Inputs of the TDC-X device are discussed. Programmin
 
 ## 1. Go gRPC Example
 
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/go/grpc-ain.zip" download>Download Example Code</a>
+
 In this section, a Go gRPC application is created and documented. A gRPC client is created from a Proto file to match the gRPC server the TDC-X device is serving. From it, the list of AIN devices and their current value can be read. The application also has an example of how to change the AIN mode which can be used if uncommented. To that end, a simple Go application demonstrating said usage is created.
 
 The application uses Golang's [gRPC service](https://pkg.go.dev/google.golang.org/grpc) to fetch and send data to the server.
@@ -391,42 +393,99 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 protoc --go_out=pkg/pb --go-grpc_out=pkg/pb pkg/ain.proto
 ```
 
-This installs needed `Protoc` files, exports the path and generates files for the gRPC service. The application also requires an access token to connect to the gRPC service the TDC-X provides. Please see instructions on how to generate an access token for the TDC-X on [gRPC Usage](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Getting-Started#grpc-usage).
+This installs needed `Protoc` files, exports the path and generates files for the gRPC service.
 
-Once you've obtained the token, navigate to `grpc-ain/pkg/auth/token.json`. Paste your generated token in the `access_token` field. This token is then used to create a `context` which will be used to create gRPC calls.
-
-The application starts by creating a new gRPC client that connect to the TDC-X address and the port `8081`. The client creation is tied to the Proto file and generated gRPC files. This is done using the following code:
+First, dial options are set to dial a UNIX socket:
 
 ```go
-conn, err := grpc.NewClient("192.168.0.100:8081", grpc.WithTransportCredentials(insecure.NewCredentials()))
+dialOptions := []grpc.DialOption{
+	grpc.WithTransportCredentials(insecure.NewCredentials()),
+	grpc.WithContextDialer(func(ctx context.Context, _ string) (net.Conn, error) {
+		return net.Dial("unix", socketPath)
+	}),
+}
+```
+
+The application then creates a gRPC client that connect to the TDC-X address and the port `8081`.
+
+```go
+conn, err := grpc.NewClient("passthrough:///unixsocket", dialOptions...)
 if err != nil {
-	log.Fatalf("did not connect: %v", err)
+	log.Fatalf("failed to connect to Unix socket: %v", err)
 }
 defer conn.Close()
 
 client := protos.NewAnalogINClient(conn)
+ctx = metadata.NewOutgoingContext(ctx, metadata.New(nil))
 ```
 
-The application then sends a request to the server that lists all AIN devices available on the device. This is done by sending an empty request with the `protos` function `ListDevices` defined in the generated Go files. The devices are printed to the terminal.
+An AnalogIn instance is created which is then used to access AnalogIn data. It is passed a list of AnalogIn devices to read, and the created client and context. AnalogIn devices are listed and they are enabled. The program enters an inifnite loop that reads AnalogIn values, until the user exits the application.
 
 ```go
-req := &emptypb.Empty{}
-res, err := client.ListDevices(context.Background(), req)
+ain, err := analogin.NewAnalogIn(AIDevices, client, ctx)
 if err != nil {
-	log.Fatalf("could not write: %v", err)
+	log.Fatalf("failed to create AnalogIN: %v", err)
+}
+
+ain.ListAINDevices()
+ain.SetState(true)
+
+done := make(chan struct{})
+go func() {
+	for {
+		select {
+		case <-ctx.Done():
+			close(done)
+			return
+		default:
+			ain.ReadAINVal()
+			time.Sleep(1 * time.Second)
+		}
+	}
+}()
+
+ <-sigChan
+fmt.Println("\nShutting down...")
+ain.SetState(false)
+cancel()
+<-done
+```
+
+_**NOTE:** To use the AnalogIn service, channels first need to be enabled! After usage, disable the channels!_
+
+To set the channel state, the following code is used:
+
+```go
+func (t *AnalogIN) SetState(state bool) {
+	for i := range t.AIDevices {
+		req := &protos.AnalogInSetStateRequest{
+			Name:   t.AIDevices[i],
+			Enable: state,
+		}
+		res, err := t.Client.SetState(t.Ctx, req)
+		if err != nil {
+			log.Printf("failed to set state to %v: %v", state, err)
+			return
+		}
+		log.Printf("SetState response: %v\n", res.GetMessage())
+	}
 }
 ```
 
-The program then enters an infinite `for` loop that continuously checks the voltage or current value from the selected AIN device, sleeping for one second between each server call. The example is written using the `AI_A` device. The request is created by providing the correct device name parameter, which is sent to the server. 
+Reading AnalogInput values is done like this:
 
 ```go
-req := &protos.AnalogInReadRequest{
-	Name: AINDevice,
-}
-
-res, err := client.Read(context.Background(), req)
-if err != nil {
-	log.Fatalf("could not read: %v", err)
+func (t *AnalogIN) ReadAINVal() {
+	for i := range t.AIDevices {
+		req := &protos.AnalogInReadRequest{
+			Name: t.AIDevices[i],
+		}
+		res, err := t.Client.Read(t.Ctx, req)
+		if err != nil {
+			log.Fatalf("could not read: %v", err)
+		}
+		log.Printf("%s Values:\nadcRaw: %d\nconverted: %f\nunit: %s\n", t.AIDevices[i], res.AdcRaw, res.Converted, res.Unit)
+	}
 }
 ```
 
@@ -436,10 +495,7 @@ The response is printed to the terminal and contains the following values:
 - `Converted`
 - `Unit`
 
-To use the function for changing modes from `VOLTAGE` to `CURRENT` or vice-versa, uncomment the `changeAINMode` code blocks. The `Mode` variable in the code is set to `Current`. Set it to one of the following values:
-
-- `AnalogInMode_Voltage`
-- `AnalogInMode_Current`
+The program listens to a SIGINT and SIGTERM signal from the user, and will exit upon receiving it.
 
 ### 1.2. Proto File
 
@@ -512,9 +568,46 @@ message AnalogInAttachResponse {
 }
 
 /**
+ * Represents the request to set the AnalogIn service state for a specific channel.
+ */
+message AnalogInSetStateRequest {
+  string name = 1;  // name of the channel to set the state for
+  bool enable = 2;  // true = ON, false = OFF
+}
+
+/**
+ * Represents the response to the set AnalogIn service state.
+ */
+message AnalogInSetStateResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+/**
+ * Represents the request to get the AnalogIn service state for a specific channel.
+ */
+message AnalogInGetStateRequest {
+  string name = 1; // channel name like "channel0"
+}
+
+/**
+ * Represents the response to the AnalogIn service state.
+ */
+message AnalogInGetStateResponse {
+  bool enabled = 1;        // True if the channel is being actively polled
+  string message = 2;      // status message
+}
+
+/**
  * Service exposing AnalogIn functions.
  */
 service AnalogIN {
+  /// Used to retrieve the current state of the analog input channel.
+  rpc GetState (AnalogInGetStateRequest) returns (AnalogInGetStateResponse) {}
+
+  /// Used to set the analog input channel (ON/OFF).
+  rpc SetState(AnalogInSetStateRequest) returns (AnalogInSetStateResponse) {}
+
   /// Used to retrieve all available analog input devices.
   rpc ListDevices(google.protobuf.Empty) returns (AnalogInListDeviceResponse) {}
 
@@ -529,7 +622,6 @@ service AnalogIN {
 }
 
 ```
-
 
 To list all available Analog Input services, use `grpcurl`, which is an open-source utility for accessing gRPC services via the shell. For help setting up the `grpcurl` command, refer to [gRPC Usage](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Getting-Started#grpc-usage).
 
@@ -551,6 +643,8 @@ The response should be in this format:
 hal.analogin.AnalogIN.Attach
 hal.analogin.AnalogIN.ListDevices
 hal.analogin.AnalogIN.Read
+hal.analogin.AnalogIN.GetState
+hal.analogin.AnalogIN.SetState
 hal.analogin.AnalogIN.SetMeasureMode
 ```
 
@@ -634,11 +728,20 @@ CMD ["./ain-grpc"]
 
 To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100:9443/) can be used. To see instructions on the process, refer to [Working with Portainer](https://github.com/SICKAG/sick_tdc-x-developers-documentation/wiki/Getting-Started#working-with-portainer). As soon as the image and container are set up, the application starts running.
 
-Download the example code from the link below: 
+_**NOTE:** Make sure to expose the HAL unix socket to the container to be able to see results!_
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpc-ain.zip" download>Download Example Code</a>
+Bind the following:
+
+```docker
+/var/run/hal/hal.sock:/var/run/hal/hal.sock
+```
 
 ## 2. Node-RED gRPC Example
+
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-ain.json" download>Download Example Code</a>
+
+The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
 
 This section describes the creation and usage of a Node-RED gRPC example using analog inputs. The application makes listing all AIN devices, reading AIN values, changing AIN mode and streaming changes in the AIN devices possible. 
 
@@ -647,78 +750,82 @@ For implementation, the following nodes are used:
 - `gRPC call` node
 - `debug` node.
 
-The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
-
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
-- `Server`:`192.168.0.100`
-- `Port`:`8081`
+- `Server`:`unix:///var/run/hal/hal.sock`
 - a `Proto File` is provided 
 
 To test out any of the listed functionalities, use the `inject` node. The result should appear in the `debug` node. 
 
 See a screenshot of the application below:
 
-![AIN Node-RED Example](https://github.com/user-attachments/assets/7f3db2b4-69c6-474b-a240-5cf9a7c806a2)
-
-Download the example code from the link below: 
-
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/grpc-ain.json" download>Download Example Code</a>
-
+![AIN Node-RED Example](https://github.com/user-attachments/assets/b5b9e155-affb-4eab-9b07-8e2def221264)
 ## 3. Lua Example
 
-A Lua application is provided as an AIN usage example. The example sets up three AIN devices (`AI_A`, `AI_B`, and `AI_C`) and sets their measure mode, then reads the measure mode, raw value and converted value of the specified AIN device.
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/ain.lua" download>Download Example Code</a>
 
-The application starts with setting up three AINN devices.
+A Lua application is provided as an AI usage example. The example sets up three AIN devices (`AI_A`, `AI_B`, and `AI_C`) and sets their measure mode, then reads the measure mode, raw value and converted value of the specified AIN device.
 
-```lua
-local a1 = setupDevice('AI_A', 'Voltage', createCallback, nil)
-local a2 = setupDevice('AI_B', 'Voltage', createCallback, nil)
-local a3 = setupDevice('AI_C', 'Current', createCallback, 4)
-```
-
-The `setupDevice` function prints the current device name, creates an AIN handle, sets the measure mode of the device and provides the needed callback function.
+The application starts with setting up three AI devices andenabling them.
 
 ```lua
-local device = AnalogIn.create(deviceName)
-device:setMeasureMode(initialMode)
-device:register('Overcurrent', createCallback(device, countLimit))
+-- Setup devices
+local aiA = setupDevice('AI_A', 'Voltage')
+local aiB = setupDevice('AI_B', 'Voltage')
+local aiC = setupDevice('AI_C', 'Current')
+
+-- Enable the AnalogIn channels
+aiA:enable()
+aiB:enable()
+aiC:enable()
 ```
 
-Then it gets the device's measure mode, raw value and converted value and prints it to the user.
+The `setupDevice` function prints the current device name, creates an AI handle, sets the measure mode of the device and provides the needed callback function. The function then enables the devices.
 
 ```lua
-local measureMode = device:getMeasureMode()
-print("Measure mode is set to: " .. measureMode)
-local rawValue = device:readRaw()
-print(string.format("Raw value is: %s", rawValue))
-local convertedValue = device:readConverted()
-print(string.format("Converted value is: %s", convertedValue))
+local function setupDevice(deviceName, initialMode)
+  print("-----------Device is '" .. deviceName .. "'---------------")
+  local device = AnalogIn.create(deviceName)
+  device:setMeasureMode(initialMode)
+  return device
+end
 ```
 
-The script prints the engine version at the end of the script. See the result of the application run below.
+The devices are then read:
+
+```lua
+local valA, unitA = aiA:read()
+print("AI_A: " + valA + " " + unitA)
+local valB, unitB = aiB:read()
+print("AI_B: " + valB + " " + unitB)
+local valC, unitC = aiC:read()
+print("AI_C: " + valC + " " + unitC)
+Script.sleep(1000)
+```
+
+The script prints the engine version at the end of the script. See the example result of the application run below.
 
 ```
-[13:53:36.283: INFO: AppEngine] Starting app: 'ain' (priority: LOW)
------------Device is 'AI_A'---------------
-Measure mode is set to: Voltage
-Raw value is: 0
-Converted value is: 0.00756137492
------------Device is 'AI_B'---------------
-Measure mode is set to: Voltage
-Raw value is: 0
-Converted value is: 0.00756137492
------------Device is 'AI_C'---------------
-Measure mode is set to: Current
-Raw value is: 0
-Converted value is: 0.0378068723
+
+=== Reading #1 ===
+AI_A: 0.00756137492 V
+AI_B: 0.00756137492 V
+AI_C: 0.0378068723 mA
+
+=== Reading #2 ===
+AI_A: 0.00756137492 V
+AI_B: 0.00756137492 V
+AI_C: 0.0378068723 mA
+
+...
+
+=== Reading #10 ===
+AI_A: 0.00756137492 V
+AI_B: 0.00756137492 V
+AI_C: 0.0378068723 mA
+
 Engine version: 0.8.3
 ```
-
-Download the example code from the link below: 
-
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/ain.lua" download>Download Example Code</a>
 
 # Serial Examples
 
