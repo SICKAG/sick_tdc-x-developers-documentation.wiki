@@ -6,6 +6,7 @@ Structure for getting started:
 * [Working With Portainer](#working-with-portainer)
 * [gRPC Usage](#grpc-usage)
 * [Networking](#networking)
+* [IO-Link](#io-link)
 
 # Installing, Accessing and Removing Applications
 This section discusses the setup of applications on the TDC-X device. The TDC-X device has some predefined applications that can be downloaded and used in simple steps. Those applications include:
@@ -690,4 +691,135 @@ Firewall section enables you to set all interfaces as private or public.
 Public interfaces can be accessed from the Internet.
 
 ![Firewall](https://github.com/user-attachments/assets/c0b0f23f-708b-4407-82d3-6bb541651416)
+
+
+# IO-Link
+
+IO-Link, a short distance, bi-directional, digital, point-to-point, wired, industrial communications networking standard used for connecting digital sensors and actuators to either a type of industrial fieldbus or a type of industrial Ethernet.
+
+IO-Link is a standard (IEC 61131-9) that can be used to connect intelligent devices at the sensor and actuator level to an automation system.
+
+## 1. Getting Started
+
+TDC-X has a built in 4-Port IO-Link Master for connecting IO-Link devices. The data from IO-Link devices can be transmitted to a network via the integrated network interfaces using the built-in MQTT client.  
+
+TDC-X has a web user interface that is used to parameterize the device and the connected IO-Link sensors.
+
+ - NOTE: At least one IO-Link device needs to be connected for IO-Link interface to be used
+
+## 2. Ports
+
+By default TDC-X Device has 4 IO-Link ports.
+
+Each port can be configured separately.
+
+All Ports have 4 main modes that can be selected:
+
+  - IO-Link
+  - Digital in
+  - Digital out
+  - Deactivated port
+
+### 2.1. IO-Link Port Configuration
+
+When the `IO-Link` option is selected for a specific port, the port will assume all default characteristics necessary to work with IO-Link sensor or controller.
+
+Port status section will display the status of a device if connected.
+![IO-Link Port configuration](https://github.com/user-attachments/assets/06daada6-0291-4fad-a1a6-fcde6b79fadd)
+
+IO-Link Port can be configured as `Digital in` or `Digital out` mode which depends of the type of the sensor.
+
+### 2.2. Device Alias
+
+Device alias value is important value that operator can set, and afterwards use this value when using API to get or send data to the sensor connected to specific port.s
+
+![IO-Link Device alias](https://github.com/user-attachments/assets/11e25535-a5f4-428d-a4ed-220028712f54)
+
+
+    URL    : http://192.168.1.100/iolink/v1/devices/master1port1/processdata/value
+    Method : GET
+    Body   : [json-response]
+
+Using an API, operator can allways check defined alias for a specific port.
+
+    URL    : http://192.168.1.100/iolink/v1/masters/1/ports/1/configuration
+    Method : POST
+    Body   : "deviceAlias": "master1port1"
+
+
+## 3. Devices
+
+### 3.1. Port Device
+
+When an IO-Link device is connected to a specific port, its information and data are automatically displayed.
+
+![IO-Link Device overview](https://github.com/user-attachments/assets/21fa5ab2-86d9-4610-85c0-1144490407d7)
+
+### 3.2. Device Identification
+
+Device identification card displays main sensor information. Sensor informations are automaticaly detected.
+
+### 3.3. Device Manual View
+
+Manual view enables basic sensor data read and write.
+
+Operator must know all sensor device specification to use this simple interface.
+
+For example, primary value for this specific sensor can be read at buffer at index: `109`.
+
+All documetation for every sensor is available at SICK's Products web page: https://www.sick.com/us/en/products/c/g568268
+
+![IO-Link Device Manual View](https://github.com/user-attachments/assets/7f482ffa-c6dc-435d-bbc5-aa7cbf3b28fe)
+
+### 3.4. IODD View and Management
+
+### 3.4.1. IODD file Management
+
+Every IO-Link sensor produced by SICK a.g. is accompanied by an appropriate IODD file that can be found and download from an official https://www.sick.com/ site.
+
+Specifically `Products` page: https://www.sick.com/us/en/products/c/g568268
+
+To enable IODD view for a specific port, and for a specific sensor, the IODD file must be added to the TDC-X IODD File Management module.
+
+![IODD File Management](https://github.com/user-attachments/assets/057bd994-3b2a-4bbf-86ed-3bda7e1947ef)
+
+IODD File Management module enables operator to add or delete added IODD file.
+
+### 3.4.2. IODD View
+
+IODD View is enabled when the correct IODD file is added to the IODD file management module.
+
+The TDC-X Device will recognize and use the correct IODD file for every sensor based on the sensor's `Device ID` and corresponding `Vendor ID`.
+
+The IODD viewer enables the operator to set and read all available sensor parameters and data in a human-readable format.
+
+![IODD Viewer](https://github.com/user-attachments/assets/03017e45-d1c3-4f5e-9844-6017a1c2dcf1)
+
+## 4. MQTT Settings
+
+Configure and use MQTT with TDC-Next IO-Link.
+
+This section enables configuring MQTT topics and status overview.
+
+![Basic MQTT Settings](https://github.com/user-attachments/assets/c7555daa-2ae6-45ec-a3a7-0bfa057175ef)
+
+### 4.1. MQTT Broadcast
+
+For the device to be able to broadcast messages, a broadcast server must be installed.
+
+The TDC-X device under Applications offers the application "Mosquitto" which is an MQTT server.
+
+The Mosquitto server broadcasts all topics at port 1883 by default.
+
+### 4.1. MQTT Client
+
+TDC-X can serve as a client and broadcast all messages to an existing MQTT server.
+
+In that case, the operator must fill all required data as shown in the example below.
+
+![Setup MQTT client](https://github.com/user-attachments/assets/241490a1-d4e7-47b8-a68c-f825539456f6)
+
+## 5. IODD File Management
+
+IODD File Management is described in the context of IODD Viewer in section : [3.4. IODD View and management](#34-iodd-view-and-management)
 
