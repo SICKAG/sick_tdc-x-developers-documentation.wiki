@@ -6,7 +6,6 @@ Structure for getting started:
 * [Working With Portainer](#working-with-portainer)
 * [gRPC Usage](#grpc-usage)
 * [Networking](#networking)
-* [FAQ](#FAQ)
 
 # Installing, Accessing and Removing Applications
 This section discusses the setup of applications on the TDC-X device. The TDC-X device has some predefined applications that can be downloaded and used in simple steps. Those applications include:
