@@ -341,7 +341,9 @@ For Node-RED examples used in this documentation, a **custom version** of the [n
 
 Make sure to import the following node into your Node-RED project:
 
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>node-red-contrib-grpc v1.2.7</a>
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz">
+  node-red-contrib-grpc v1.2.6
+</a>
 
 # Networking
 ## 1. How to Setup DHCP or Static IP
