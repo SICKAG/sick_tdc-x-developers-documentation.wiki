@@ -324,166 +324,24 @@ This sets the AnalogIN measure mode, and reading the device's value now will sho
 
 ## 5. Accessing HAL Service from Unix Socket
 
-For internal usage, the TDC-X has a Unix socket which allows accessing available HAL Services. It is used alongside a TCP endpoint like `grpcurl` and can be accessed only locally on the TDC-X device. Since the command isn't available on the TDC-X device natively, an image and container need to be created and uploaded to Portainer. An application can also be created to run the `grpcurl` command.
+For internal usage, the TDC-X has a Unix socket which allows accessing available HAL Services. The HAL socket on the TDC-X device works with a TCP endpoint like `grpcurl`, so the command is generally used in the same way.
 
-As an example, a simple Go application that prints a list of all HAL services available on the device is created.
+_**NOTE**: Install `grpcurl` in your workspace to access socket content or use the examples provided in the **Code Samples** section._
 
-_**NOTE**: You can also access the `grpcurl` command through a bash if your provided image has one installed, so an application isn't necessary. To that end, you can pick the desired image and omit the application, running the e.g. `/bin/bash` command._
-
-### 5.1. HAL Socket Usage
-
-The HAL socket on the TDC-X device works with a TCP endpoint like `grpcurl`, so the command is generally used in the same way. For example, listing all HAL service commands is done using the following line:
+For example, listing all HAL service commands is done using the following line:
 
 ```bash
-grpcurl -emit-defaults -plaintext -unix=true /run/hal/hal.sock list
+grpcurl -emit-defaults -plaintext -unix -authority "localhost" "unix:///var/run/hal/hal.sock" list
 ```
+Instead of a server address, `grpcurl` now uses the `-unix` flag and the path to the HAL socket. Since the HAL socket is run locally on the TDC-X device, no authentication form is required
 
-Instead of a server address, `grpcurl` now uses the `-unix=true` argument and the path to the HAL socket. Since the HAL socket is run locally on the TDC-X device, no authentication form is required.
+## 6. Additional Notes
 
-### 5.2. Application Implementation
+For Node-RED examples used in this documentation, a **custom version** of the [node-red-contrib-grpc node](https://flows.nodered.org/node/node-red-contrib-grpc) was implemented. Using the Palette's version in Node-RED will **not allow TDC-X user identification and/or accessing the UNIX socket**! 
 
-The created Go application has a single function that simply lists all HAL services using the `grpcurl` command that has to be installed to our application environment, which is discussed in the following section.
+Make sure to import the following node into your Node-RED project:
 
-```go
-func main() {
-	cmd := exec.Command("grpcurl", "-emit-defaults", "-plaintext", "-unix=true", "/run/hal/hal.sock", "list")
-
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-
-	fmt.Println("Running grpcurl command...")
-	if err := cmd.Run(); err != nil {
-		log.Fatalf("Error running grpcurl command: %v\n", err)
-	}
-}
-```
-
-This application uses the `exec` package to call `grpcurl`, emitting the defaults, printing in plaintext, and setting the `unix` variable to true. It then specifies the HAL socket path. The last part of the command is the service that will be run. The currently specified service is `list`, so all services will be listed.
-
-The application will run the command after container deployment and stop the container. See the result in the logs.
-
-### 5.3. Application Deployment
-
-#### 5.3.1. Dockerfile
-
-To deploy the application, a Go container should be created and deployed to the TDC-X. To that end, a `Dockerfile` is created. The file is shown below.
-
-```dockerfile
-FROM golang:1.23.1 AS builder
-
-WORKDIR /app
-
-RUN apt-get update && apt-get install -y \
-    bash \
-    curl \
-    bash \
-    ca-certificates && \
-    rm -rf /var/lib/apt/lists/*
-
-RUN curl -L https://github.com/fullstorydev/grpcurl/releases/download/v1.9.1/grpcurl_1.9.1_linux_arm64.tar.gz -o grpcurl_1.9.1_linux_arm64.tar.gz && \
-    tar -xvzf grpcurl_1.9.1_linux_arm64.tar.gz && \
-    mv grpcurl /usr/local/bin/ && \
-    rm grpcurl_1.9.1_linux_arm64.tar.gz
-
-COPY go.mod ./
-RUN go mod download
-
-COPY . .
-
-ENV GOOS=linux
-ENV GOARCH=arm64
-
-RUN go build -o grp main.go
-
-FROM alpine:latest
-WORKDIR /app
-
-ENV PATH="/usr/local/bin:${PATH}"
-
-COPY --from=builder /app/grp .
-COPY --from=builder /usr/local/bin/grpcurl /usr/local/bin/
-
-CMD ["./grp"]
-```
-
-Open a terminal and paste the following commands:
-
-```bash
-docker build -t grpcurl-container .
-docker save -o grpcurl-container.tar grpcurl-container:latest
-```
-
-This will build the docker container and save the application as a `.tar` file which can be used for Portainer upload.
-
-#### 5.3.2. Dockerfile Breakdown
-
-The build Docker image used in this example is `golang:1.23.1`. The file sets the working directory to `/app`, before running an update and installing neccessary dependencies.
-
-```dockerfile
-FROM golang:1.23.1 AS builder
-
-WORKDIR /app
-
-RUN apt-get update && apt-get install -y \
-    bash \
-    curl \
-    bash \
-    ca-certificates && \
-    rm -rf /var/lib/apt/lists/*
-```
-
-The application now has to install the `grpcurl` command, which uses said dependencies. It uses a `curl` command to fetch the needed file from a URL, unzips the `grpcurl aarch64` file, moving the service to the `/usr/local/bin` directory, and removing the `.tar.gz`.
-
-```dockerfile
-RUN curl -L https://github.com/fullstorydev/grpcurl/releases/download/v1.9.1/grpcurl_1.9.1_linux_arm64.tar.gz -o grpcurl_1.9.1_linux_arm64.tar.gz && \
-    tar -xvzf grpcurl_1.9.1_linux_arm64.tar.gz && \
-    mv grpcurl /usr/local/bin/ && \
-    rm grpcurl_1.9.1_linux_arm64.tar.gz
-```
-
-The application then copies the Go `.mod` file, downloads dependencies and sets a proper environment, building the application. 
-
-```dockerfile
-COPY go.mod ./
-RUN go mod download
-
-COPY . .
-
-ENV GOOS=linux
-ENV GOARCH=arm64
-
-RUN go build -o grp main.go
-```
-
-Lastly, the Dockerfile specifies a runtime image. The image is set to the latest alpine Linux version. The working directory is once again set as `/app`, the `ENV PATH` for the `grpcurl` service is set, and the `grpcurl` and Go files are copied to the alpine Linux. The application runs the Go file.
-
-```dockerfile
-FROM alpine:latest
-WORKDIR /app
-
-ENV PATH="/usr/local/bin:${PATH}"
-
-COPY --from=builder /app/grp .
-COPY --from=builder /usr/local/bin/grpcurl /usr/local/bin/
-
-CMD ["./grp"]
-```
-
-#### 1.2.3. Deploying to Portainer
-
-To deploy the application to the TDC-X device, [Portainer](https://192.168.0.100:9443/) can be used. To see instructions on the process, refer to [Working with Portainer](/getting-started/working-with-portainer). As soon as the image and container are set up, the application starts running.
-
-_**NOTE:** Additional parameters need to be set for successful running of the application._
-
-While setting up a container, make sure to bind the following **Volume**:
-
-`/run/hal/hal.sock` : `/run/hal/hal.sock`
-
-This will enable the container to access the HAL socket on the TDC-X device.
-
-Download the example code from the link below: 
-
-[Download Example Code](https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/grpcurl-hal-sock.zip)
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>node-red-contrib-grpc v1.2.7</a>
 
 # Networking
 ## 1. How to Setup DHCP or Static IP
