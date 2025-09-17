@@ -1206,7 +1206,67 @@ Download the example code from the link below:
 
 <a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/go/dir-serial.zip" download>Download Example Code</a>
 
-## 2. Lua Example
+## 2. Node-RED Examples 
+
+A NodeRed application is provided as a Serial link usage example. Two scripts are given; one writes data to the TDC-X serial port, while the other reads from this port.
+
+For Serial Out the palette `node-red-node-serialport` is required. Install it over the NodeRed UI.
+
+### 2.1. RS485 Example 
+
+<a href="../code/node-red-examples/serial-inout.json" download>Download Example Code</a>
+
+#### 2.1.1. Write to Serial-Port
+
+Drag a `Serial Out` node onto your flow.
+
+Double click for settings:
+- Add new Serial Port by clicking on the '+' in the Serial Port row
+- The Serial Port is on `/dev/ttyUSB0`
+- Match the Settings to your Other Serial Device
+
+Deploy the flow. If a "🟩 connected" appears under the `Serial Out` node, NodeRed successfully connected to the serial port.
+
+Add an `Inject` node.
+
+Edit the `Inject` node:
+- Change payload to String, with a value of "Hello world!"
+- Set Repeat to interval every 5 seconds
+
+Connect the two Nodes and deploy your flow.
+
+#### 2.1.2. Read from Serial-Port
+
+Drag a `Serial In` node onto your flow.
+
+Double click for settings:
+- Add new Serial Port by clicking on the '+' in the Serial Port row
+- The Serial Port is on `/dev/ttyUSB0`
+- Match the Settings to your Other Serial Device
+
+Deploy the flow. If a "🟩 connected" appears under the `Serial Out` node, NodeRed successfully connected to the serial port.
+
+Add a `Debug` node and connect the two Nodes and deploy your flow. Now all incoming serial data gets printed onto you debug window, which you can find in the top right corner.
+
+![Serial Node-RED Example](https://github.com/user-attachments/assets/ef77091f-22d7-4aff-ade4-5d58ff6d3343)
+
+### 2.2.1. RS422 Example 
+
+<a href="../code/node-red-examples/grpc-serial.json" download>Download Example Code</a>
+
+The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
+<a href="../code/extras/node-red-contrib-grpc-1.2.7.tgz" download>Download Node</a>
+
+The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
+
+- `Server`:`unix:///var/run/hal/hal.sock`
+- a `Proto File` is provided 
+
+To test out any of the listed functionalities, use the `inject` node. The result should appear in the `debug` node. 
+
+![Serial RS422 Node-RED Example](https://github.com/user-attachments/assets/c807800f-95b5-45ce-9a51-908377eab2db)
+
+## 3. Lua Example
 
 A Lua application is provided as a Serial link usage example. Two scripts are given; one writes data to the TDC-X serial port, while te other reads from this port. For `RS485` communication, a `DIGITUS USB to Serial Adapter` is connected to the TDC-X device for reading and writing data. For `RS422` communication, two TDC-X devices are connected via a serial interface.
 
@@ -1217,7 +1277,7 @@ To change between the `RS422` and `RS485` standards, find the following line of 
 S1:setType("RS422")
 ```
 
-### 2.1. Writing to the RS485 / RS422 device
+### 3.1. Writing to the RS485 / RS422 device
 
 The first `.lua` script writes data to the RS4XX device. It creates a serial connection to the device and sets its termination to `false`. The type of the device is set and baud rate is set to `115200`.
 
@@ -1251,7 +1311,7 @@ Download the example code from the link below:
 
 <a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/serial-write.lua" download>Download Example Code</a>
 
-### 2.2. Reading from the RS485 / RS422 device
+### 3.2. Reading from the RS485 / RS422 device
 
 The second `.lua` script reads data from the RS485 device. The script creates a serial connection, sets the termination to `false` and the baudrate to `115200`, then opens the connection. A `Callback` function is created to read from the device.
 
@@ -1274,7 +1334,6 @@ See the result of the application run below.
 Received data: Hello world!
 Received data: Welcome to TDC-X!
 ```
-
 Download the example code from the link below: 
 
 <a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/blob/main/interface-examples/lua/serial-read.lua" download>Download Example Code</a>
