@@ -1757,6 +1757,9 @@ Download the example code from the link below:
 
 ## 2. Node-RED gRPC Example
 
+The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
+<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
+
 This section describes usage of the IMU sensors on the TDC-X device. A Node-RED gRPC application was created to demonstrate listing all IMU sensor devices, reading data from said devices and setting parameters(ex. sampling frequency).
 
 For implementation, the following nodes are used:
@@ -1765,20 +1768,16 @@ For implementation, the following nodes are used:
 - `gRPC call` node
 - `debug` node.
 
-The `gRPC` node set is not part of the initial Node-RED package list and will have to be installed to the Palette. For `gRPC` node installation, import the following file in the **Manage Palette** section:
-<a href="https://github.com/SICKAG/sick_tdc-x-developers-documentation/raw/main/interface-examples/node-red/node-red-contrib-grpc-1.2.6.tgz" download>Download Node</a>
-
 The `gRPC` node server needs to be set properly to be able to connect to the gRPC server and interpret server results correctly. The following configuration is used:
 
-- `Server`:`192.168.0.100`
-- `Port`:`8081`
-- a `Proto File` is provided.
+- `Server`:`unix:///var/run/hal/hal.sock`
+- a `Proto File` is provided 
 
 To test out any of the listed functionalities, use the `inject` node. The result should appear in the `debug` node. 
 
 See a screenshot of the application below:
 
-![IMU Node-RED Example](https://github.com/user-attachments/assets/515189ab-fd02-4f0a-8983-6c01fcabe75f)
+![IMU Node-RED Example](https://github.com/user-attachments/assets/5b2342a5-a4ed-4262-b500-af99197fcaae)
 
 Download the example code from the link below: 
 
